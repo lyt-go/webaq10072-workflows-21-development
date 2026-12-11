@@ -18,7 +18,7 @@ async function exportCatalog() {
     <label>材料类别 <select v-model="kind"><option>全部</option><option v-for="name in materialKinds" :key="name">{{ name }}</option></select></label>
     <article v-for="(item, index) in available" :key="index" class="handover-card">
       <h3>{{ item.title }} · 第 {{ item.version }} 版</h3>
-      <p>{{ item.kind }}</p>
+      <p>{{ item.kind }}<span v-if="item.draftLabel" class="desk-draft-tag">续稿 {{ item.draftLabel }}</span></p>
       <div class="handover-body">{{ item.body }}</div>
     </article>
     <p v-if="!available.length">暂无已核发材料</p>

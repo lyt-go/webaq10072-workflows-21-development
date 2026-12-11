@@ -1,3 +1,64 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>现场简报编辑台</title>
+  </head>
+  <body>
+    <div class="desk-shell">
+    <nav class="desk-nav"><a href="/">返回工作台</a></nav>
+    <main>
+      <h1>现场简报编辑台</h1>
+
+      <section aria-label="续稿列表" class="desk-drafts">
+        <h2>未发布续稿</h2>
+        <ul id="draft-list"></ul>
+        <button id="new-draft" type="button">新建续稿</button>
+      </section>
+
+      <section aria-label="续稿编辑" class="desk-editor">
+        <p id="current-badge" data-testid="current-draft"></p>
+        <label>稿件名称 <input id="draft-label" maxlength="80" placeholder="留空则按正文识别" /></label>
+        <label>简报正文 <textarea id="draft" rows="6"></textarea></label>
+        <p id="carry-note" class="desk-hint"></p>
+        <div class="desk-actions">
+          <button id="save-draft" type="button">保存续稿</button>
+          <button id="export-draft" type="button">导出续稿文件</button>
+          <button id="open-check" type="button">发布核对…</button>
+        </div>
+        <p id="draft-status" role="status"></p>
+        <p id="publish-note" role="status" hidden></p>
+        <button id="save" type="button">保存简报</button>
+      </section>
+
+      <section aria-label="接回续稿" class="desk-carry">
+        <h2>接回带走的续稿</h2>
+        <label>选择续稿文件 <input id="import-file" type="file" accept="application/json,.json" /></label>
+        <label><input id="import-current" type="checkbox" /> 接回后把这版作为当前稿</label>
+        <p id="import-status" role="status"></p>
+      </section>
+
+      <section aria-label="发布核对" id="check-panel" hidden>
+        <h2>发布核对</h2>
+        <p>把当前稿作为未发布的「发布核对原件」，核发后送交晚班；晚班领取、核对并办结后才能回到这里发布。</p>
+        <div class="desk-actions">
+          <button id="send-check" type="button">核发并送交</button>
+          <button id="cancel-check" type="button">收起</button>
+        </div>
+        <label>接班席 <select id="check-desk"><option>晚班</option><option>早班</option><option>发布值守</option></select></label>
+        <label>核对材料标题 <input id="check-title" maxlength="80" /></label>
+        <label>接回晚班内部回执 <input id="check-receipt" type="file" accept="application/json,.json" /></label>
+        <p id="check-file-status" role="status"></p>
+        <div id="check-result"></div>
+      </section>
+
+      <section aria-label="已发布简报" class="desk-published">
+        <h2>已发布简报</h2>
+        <article id="published"></article>
+      </section>
+    </main>
+    </div>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>

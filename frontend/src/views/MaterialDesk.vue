@@ -68,7 +68,8 @@ function edit(key: string) {
       <h3>版本与送交</h3>
       <label>接班席 <select v-model="desk"><option v-for="name in receivingDesks" :key="name">{{ name }}</option></select></label>
       <article v-for="revision in current.revisions" :key="revision.number" class="handover-card">
-        <h4>第 {{ revision.number }} 版 · {{ revision.state }}</h4>
+        <h4>第 {{ revision.number }} 版 · {{ revision.state }}<span v-if="revision.publishedAt" class="pass-tag">已发布</span></h4>
+        <p v-if="revision.check" class="desk-draft-tag">发布核对原件 · 续稿 {{ revision.check.draftLabel }}</p>
         <p class="handover-body">{{ revision.body }}</p>
         <p v-if="revision.source">来源 {{ revision.source.title }} · {{ revision.source.state }}</p>
         <button v-if="revision.state === '草稿'" class="btn" @click="run(() => changeRelease(current!.id, revision.number, '已核发'), '版本已核发')">核发材料</button>
